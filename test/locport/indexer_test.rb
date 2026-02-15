@@ -104,7 +104,9 @@ module Locport
       @indexer.load_projects
 
       assert_equal 30000, @indexer.port_for_address("http://alpha.localhost")
-      assert_nil @indexer.port_for_address("alpha.localhost")
+      assert_equal 30000, @indexer.port_for_address("alpha.localhost")
+      assert_equal 30001, @indexer.port_for_address("http://conflict.localhost")
+      assert_equal 30001, @indexer.port_for_address("conflict.localhost")
       assert_nil @indexer.port_for_address("http://alpha.localhost/foo")
       assert_nil @indexer.port_for_address("missing.localhost")
       assert_nil @indexer.port_for_address(nil)
