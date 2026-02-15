@@ -67,6 +67,22 @@ locport list
 
 If any conflicts are detected, they will be displayed and program exits with error code 1.
 
+### Looking up a port by address
+
+```sh
+locport port ADDRESS
+```
+
+Examples:
+
+```sh
+locport port alpha.localhost
+locport port http://alpha.localhost
+```
+
+Lookup compares addresses after removing a leading `http://` prefix from both sides.
+If no address is found, command exits with code 1 and produces empty output.
+
 ### Adding existing projects to the index
 
 ```sh
