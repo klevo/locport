@@ -123,6 +123,14 @@ module Locport
       save
     end
 
+    def port_for_address(value)
+      normalized_value = normalize_http_address(value)
+
+      addresses.find do |address|
+        normalize_http_address(address.host) == normalized_value
+      end&.port
+    end
+
     def storage_path
       File.join storage_dir, DATA_FILE
     end
@@ -173,6 +181,10 @@ module Locport
           port = rand PORT_RANGE
           return port unless @addresses.any? { |address| address.port == port } || port_listening?(port)
         end
+      end
+
+      def normalize_http_address(value)
+        value.to_s.delete_prefix("http://")
       end
   end
 end
