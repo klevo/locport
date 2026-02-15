@@ -45,6 +45,14 @@ module Locport
       say "added ✓", :green
     end
 
+    desc "port ADDRESS", "Print the indexed port for an address"
+    def port(address)
+      found_port = indexer.port_for_address(address)
+      return say(found_port) if found_port
+
+      exit 1
+    end
+
     desc "list", "List indexed projects, hosts and ports"
     def list
       indexer.projects.each do |dir, addresses|

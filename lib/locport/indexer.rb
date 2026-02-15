@@ -123,6 +123,10 @@ module Locport
       save
     end
 
+    def port_for_address(value)
+      addresses.find { |address| address.host == value }&.port
+    end
+
     def storage_path
       File.join storage_dir, DATA_FILE
     end

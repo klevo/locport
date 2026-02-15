@@ -99,6 +99,17 @@ module Locport
       refute @indexer.port_listening?(port)
     end
 
+    def test_port_for_address
+      @indexer.index(@projects_path, recursive: true)
+      @indexer.load_projects
+
+      assert_equal 30000, @indexer.port_for_address("http://alpha.localhost")
+      assert_nil @indexer.port_for_address("alpha.localhost")
+      assert_nil @indexer.port_for_address("http://alpha.localhost/foo")
+      assert_nil @indexer.port_for_address("missing.localhost")
+      assert_nil @indexer.port_for_address(nil)
+    end
+
     def test_create_address_without_conflicts
       dir = Dir.mktmpdir
 
